@@ -1,6 +1,3 @@
-1b. Konfiguracja środowiska OS X
-================================
-
 Instalacja na OS X jest bardzo podobna do instalacji na Ubuntu, jednakże różni się w szczegółach.
 
 Konfiguracja Rubiego
@@ -15,18 +12,21 @@ Instalacja i konfiguracja PostgreSQL
   `$ brew info postgresql`  
   `$ brew install postgresql`  
 2. Start silnika bazy danych  
-  `$ pg_ctl -D /usr/local/var/postgres start` - uruchomienie do czasu zatrzymania serwera postgresql lub zamknięcia systemu  
-  `$ brew services start postgresql` - postgresql serwer będzie startował z każdym zalogowaniem  
-3. Utworzenie bazy danych dla danego usera  
+  uruchomienie do czasu zatrzymania serwera postgresql lub zamknięcia systemu:  
+    `$ pg_ctl -D /usr/local/var/postgres start`  
+  postgresql serwer będzie startował z każdym zalogowaniem:  
+    `$ brew services start postgresql`
+3. Utworzenie bazy danych dla danego usera oraz dodanie nowego usera `pguser` do serwera bazy danych:  
   `$ createdb $LOGNAME`  
-4. Weryfikacja, czy użytkownik ma dostęp do bazy:  
-  `$ psql`  
-  `psql (10.1)`  
-  `Type "help" for help.`  
-  `myuser=# \q`   
-5. Tworzenie użytkownika `pguser` w bazie danych. 
   `$ createuser -s pguser`   
-6. Ustawienie hasła dla użytkownika `pguser`. 
+4. Weryfikacja, czy użytkownik ma dostęp do bazy:  
+  ```
+  $ psql  
+  psql (10.1)  
+  Type "help" for help.  
+  myuser=# \q  
+  ```   
+5. Ustawienie hasła dla użytkownika `pguser`. 
   `$ psql`   
   `myuser=# \password pguser`  
   `myuser=# \q` 

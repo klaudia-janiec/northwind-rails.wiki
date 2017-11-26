@@ -1,9 +1,8 @@
-2. Konfiguracja projektu
-========================
+#2. Konfiguracja projektu
 
-Przejdź do folderu, skolonowanej aplikacji.
+Przejdź do folderu projektu - skolonowanej aplikacji.  
 
-1. Przygotuj konfiguracyjny plik `.env`
+1. Przygotuj konfiguracyjny plik `.env`:  
   `$ cp .env.example .env`
 
 2. Dodaj do pliku `.env` zmienne środowiskowe:  
@@ -15,11 +14,12 @@ Przejdź do folderu, skolonowanej aplikacji.
    DATABASE_PASSWORD = YOUR_PASSWORD
    ```
 
-3. Zainstaluj gemy.
+3. Zainstaluj gemy.  
+
   `$ gem install bundler`  
   `$ bundle install`  
 
-4. Stwórz bazę danych.
+4. Stwórz bazę danych.  
 
   `$ bin/rails db:create`
 
