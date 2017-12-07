@@ -6,4 +6,5 @@ Welcome to the northwind-rails wiki!
   b. [[Konfiguracja środowiska OS X]]  
 2. [[Konfiguracja projektu]]  
   a. [[Heroku]]  
-3. [[Migracje i seedowanie bazy danych]]  
+3. [[Active Record - o migracjach]]
+4. [[Active Record podstawy o modelach]]
