@@ -3,5 +3,5 @@
   b. [[Konfiguracja środowiska OS X]]  
 2. [[Konfiguracja projektu]]  
   a. [[Heroku]]  
-3. [[Active Record - o migracjach]] 
-4. [[Active Record - o modelach]] 
+3. [[Active Record migracje]] 
+4. [[Active Record modele]] 
