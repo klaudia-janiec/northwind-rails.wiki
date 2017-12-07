@@ -1,0 +1,1 @@
+## Active Record - o modelach
