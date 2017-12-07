@@ -1,8 +1,14 @@
-## Migracje
+## Active Record Migrations
 Migracje pozwalają zorganizować zmiany w bazie danych w wygodny sposób. Wykonane migracje są śledzone, więc wystarczy wykonać tylko komendę  
 `bin/rails db:migrate`  
 Spowoduje to wykonanie się wszystkich niewykonanych jeszcze migracji oraz zaktualizowanie pliku `db/schema.rb`, który przedstawia strukturę bazy danych.
 Dzięki temu, że używają DSL nie trzeba pisać zapytań w SQLu.
+
+### Tworzenie bazy danych
+Aby stworzyć bazę danych w nowym projekcie należy:
+- skopiować `database.yml.example` do `database.yml` i uaktualnić go swoimi danymi (zazwyczaj należy stworzyć wcześniej w PostgreSQL usera, którego nazwę i hasło należy podać w tym pliku)
+- uruchomić taska `bin/rails db:create`.
+W większości aplikacji Ruby on Rails tworzy się dwie bazy: jedną do developmentu i drugą testową.
 
 ### Generowanie migracji
 Aby wygenerować migrację należy użyć komendy
@@ -56,3 +62,36 @@ Metody użyte w projekcie:
 - `add_index(table_name, column_names, options:)` - dodanie indeksu do tabeli `table_name`. Index dodawany jest na  kolumny przekazane w parametrze `column_names`, który może być symbolem lub tablicą symboli. Nazwa indeksu tworzy się na podstwie nazw kolumn, jednak czasem migracja może się nie powieść jeśli kolumn jest dużo lub mają długie nazwy, ponieważ w PostgreSQL jest ograniczenie na długość nazwy indeksu. Wtedy przydatna jest opcja `:name`, gdzie można podać swoją nazwę indeksu. Na przykład w aplikacji można znaleźć:
   `add_index :customer_customer_demos, [:customer_id, :customer_type_id], unique: true, name: "index_cust_cust_demos_cust_id_cust_type_id"`
 Tutaj dodano jeszcze opcję `unique: true`, który zakłada constraint na unikalność.
+
+### Uruchamianie migracji
+#### `bin/rails db:migrate`
+Ruby on Rails udostępnia taski do uruchamiania migracji. Pierwszym z nim jest `bin/rails db:migrate`. Task ten wywołuje metody `change` lub `up` (metoda change powinna być autoodwracalna podczas rollbacków, jeśli nie da się jej tak napisać należy stworzyć wtedy dwie osobne metody: `up` która wywołuje się podczas uruchamiania migracji i `down` używana w czasie rollbacków) dla wszystkich migracji które nie były jeszcze wywołane (tworzona jest tabela `schema_migrations` podczas tworzenia bazy danych, w której śledzi się które migracje zostały wywołane, a dokładnie wstawiane są timestampy będące początkiem nazwy migracji). Migracje, które należy uruchomić wywoływane są w kolejności tych timestampów.
+Można także podać wersję migracji np.
+```
+ $ bin/rails db:migrate VERSION=20080906120000
+```
+Active Record będzie wtedy uruchamiał wszystkie migracje (up, down, change) dopóki jej nie napotka.
+#### `bin/rails db:rollback`
+Rollback polega na wywołaniu metody down lub zrevertowaniu metody change poprzez
+```
+$ bin/rails db:rollback
+```
+Można też podać ile migracji należy zrollbackować kilka kolejnych migracji poprzez podanie parametru `STEP` np.
+```
+$ bin/rails db:rollback STEP=3
+```
+zrobi rollback trzech ostatnich migracji.
+#### `bin/rails db:setup`
+Task ten tworzy nową bazę danych, ładuje schemat i inicjalizuje bazę danych danymi z pliku `seed.rb`.
+#### `bin/rails db:reset`
+Task ten jest równoznaczny z 
+```
+$ bin/rails db:drop db:setup
+```
+#### Środowisko migracji
+Można podać środowisko w którym chce się wykonać migrację poprzez zmienną środowiskową `RAILS_ENV`. Np aby uruchomić migracje w środowisku testowym należy wywołać:
+```
+$ bin/rails db:migrate RAILS_ENV=test
+```
+### Zmiany w dotychczasowych migracjach
+
