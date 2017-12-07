@@ -94,4 +94,5 @@ Można podać środowisko w którym chce się wykonać migrację poprzez zmienn�
 $ bin/rails db:migrate RAILS_ENV=test
 ```
 ### Zmiany w dotychczasowych migracjach
-
+Aby zmienić istniejącą migrację należy najpierw zrobić rollback, wprowadzić zmiany i wywołać `bin/rails db:migrate`. Nie należy robić tego kiedy migracja jest już dostępna dla wszystkich użytkowaników, a tym bardziej kiedy została uruchomiona na produkcyjnej bazie danych. Jeśli praca opiera się na git flow należy zmieniać istniejące migracje tylko na swoich feature branchach.
+### `db/schema.rb`
