@@ -4,4 +4,4 @@
 2. [[Konfiguracja projektu]]  
   a. [[Heroku]]  
 3. [[Active Record - o migracjach]] 
-4. [[Active Record - podstawy o modelach]] 
+4. [[Active Record podstawy o modelach]] 
