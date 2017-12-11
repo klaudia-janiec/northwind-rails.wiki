@@ -24,3 +24,9 @@ Przejdź do folderu projektu - skolonowanej aplikacji.
   `$ bin/rails db:create`
 
    Jeśli zdarzy się błąd `PG::Error: ERROR:  new encoding (UTF8) is incompatible with the encoding of the template database (SQL_ASCII)` wykonaj instrukcje z https://stackoverflow.com/a/16737776/2867427
+
+5. Uruchominie aplikacji
+
+  `$ bin/rails server`  
+
+  Aplikacja uruchomi się na domyślnym porcie `localhost:3000`.  
