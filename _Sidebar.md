@@ -8,3 +8,5 @@
 5. [[Active Record callbacki]]
 6. [[Active Record asocjacje]]
 7. [[Active Record query interface]]
+8. [[Widoki]]
+9. [[Kontrolery]]
