@@ -5,6 +5,6 @@
   a. [[Heroku]]  
 3. [[Czym jest Active Record?]] 
 4. [[Active Record migracje]] 
-5. [[Active Record callback'i]]
+5. [[Active Record callbacki]]
 6. [[Active Record asocjacje]]
 7. [[Active Record query interface]]
