@@ -6,5 +6,5 @@ Welcome to the northwind-rails wiki!
   b. [[Konfiguracja środowiska OS X]]  
 2. [[Konfiguracja projektu]]  
   a. [[Heroku]]  
-3. [[Active Record migracje]]
-4. [[Active Record modele]]
+3. [[Czym jest Active Record?]]
+4. [[Active Record migracje]]
