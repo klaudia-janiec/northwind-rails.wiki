@@ -1,4 +1,4 @@
-## Active Record callbacki
+## Active Record callbacks
 Callbacki pozwalają na wykonywanie zdefiniowanych wcześniej akcji przed lub po zmianach na obiektach takich jak: tworzenie, zapis, modyfikacja, usuwanie, weryfikacja, wczytanie danych z bazy dla obiektów Active Record. Callbacki definiuje się w modelach.
 ### Dostępne callbacki
 Dostępne callbacki przy tworzeniu obiektu w kolejności wywoływania:
