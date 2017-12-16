@@ -1,6 +1,7 @@
 1. Konfiguracja środowiska:  
   a. [[Konfiguracja środowiska Ubuntu]]  
   b. [[Konfiguracja środowiska OS X]]  
+  c. [[Maszyna Wirtualna]]
 2. [[Konfiguracja projektu]]  
   a. [[Heroku]]  
 3. [[Czym jest Active Record?]] 
