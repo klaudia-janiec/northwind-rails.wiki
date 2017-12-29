@@ -5,7 +5,6 @@ Welcome to the northwind-rails wiki!
   a. [[Konfiguracja środowiska Ubuntu]]  
   b. [[Konfiguracja środowiska OS X]]  
 2. [[Konfiguracja projektu]]  
-  a. [[Heroku]]  
 3. [[Czym jest Active Record?]]
 4. [[Active Record migracje]]
 5. [[Active Record validations]]
