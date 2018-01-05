@@ -51,3 +51,16 @@ person = Person.new
 # false
 >> person.save(context: :account_setup)
 # false
+```
+
+### Walidacje warunkowe
+Walidacje warunkowe wywoływane są tylko wtedy kiedy spełniony jest podany warunek, np.
+```
+class Order < ApplicationRecord
+  validates :card_number, presence: true, if: :paid_with_card?
+ 
+  def paid_with_card?
+    payment_type == "card"
+  end
+end
+```
