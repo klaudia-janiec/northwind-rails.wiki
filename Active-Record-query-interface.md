@@ -27,3 +27,51 @@ Podobne do powyższego ale zamiast `?` używa się swojej nazwy.
 `Project.where(created_at: (Time.now.midnight - 1.day)..Time.now.midnight)`
 Aby zbudować query z `NOT` używa się struktury:
 `Project.where.not(name:, params[:name])`
+
+### Kolejność
+Aby zwrócić rekordy w konkretnej kolejności używa się metody `order`. Np. `Client.order(:created_at)`. Można też przekazać, czy chcemy kolejność rosnącą czy malejącą poprzez `Client.order(created_at: :desc)`. Możliwe jest też ustalenie kolejności bazując na paru polach np.
+`Client.order(orders_count: :asc, created_at: :desc)`
+
+### Wybór konkretnych pól
+Domyślnie wybierane są z bazy wszystkie pola poprzez `SELECT *`. Korzystając z metody select można wybrać tylko niektóre pola jakie chcemy dostać np. `Client.select(:name).distinct`.
+
+### Limit i offset
+Active Record udostępnia również takie komendy z `SQLa` jak `LIMIT` i `OFFSET`. Np.
+`Client.limit(5).offset(30)`
+Spowoduje stworzenie następującego query:
+`SELECT * FROM clients LIMIT 5 OFFSET 30`.
+A więc zostaną wybrani z bazy tylko 5 klientów zaczynając od 31.
+
+### Group
+Aby użyć polecenia `GROUP BY` z `SQLa` należy użyć metody `group`. Np.
+```
+Order.select("date(created_at) as ordered_date, sum(price) as total_price").group("date(created_at)")
+```
+Spowoduje postawnie następującej query:
+```
+SELECT date(created_at) as ordered_date, sum(price) as total_price
+FROM orders
+GROUP BY date(created_at)
+```
+
+### Having
+Aby użyć komendy `HAVING` należy skorzystać z metody `having`.
+```
+Order.select("date(created_at) as ordered_date, sum(price) as total_price").
+  group("date(created_at)").having("sum(price) > ?", 100)
+```
+SQL wygląda następująco:
+```
+SELECT date(created_at) as ordered_date, sum(price) as total_price
+FROM orders
+GROUP BY date(created_at)
+HAVING sum(price) > 100
+```
+
+### Joins
+
+### N+1 query
+
+### Scopes
+
+### Arel
