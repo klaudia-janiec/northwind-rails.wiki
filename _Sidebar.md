@@ -9,5 +9,4 @@
 6. [[Active Record callbacks]]
 7. [[Active Record asocjacje]]
 8. [[Active Record query interface]]
-9. [[Widoki]]
-10. [[Kontrolery]]
+9. [[O projekcie - tutorial]]
