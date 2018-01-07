@@ -85,7 +85,7 @@ Przechodząc na stronę `orders/new` ukazuje się formularz do wypełnienia:
 [[images/order-new.png]]
 Po zatwierdzeniu formularza generuje się query:
 [[images/order-create.png]]
-Widzimy tutaj dwie operacje zapisu do bazy danych. W pierwszej zapisywany jest sam `order`, natomiast w drugiej `order_detail`. Przed obiema operacjami pobierany jest produkt, ponieważ przed każdym zapisem `order_detail` do bazy kopiowana jest do niego cena jednostkowa z danego produktu. Wszystkie trzy operacje dzieją się w transakcji.
+Widzimy tutaj trzy operacje zapisu do bazy danych. W pierwszej zapisywany jest sam `order`, natomiast w drugiej i trzeciej `order_details`. Przed tymi operacjami pobierane są dwa produkty, ponieważ przed każdym zapisem `order_detail` do bazy kopiowana jest do niego cena jednostkowa z danego produktu. Wszystkie pięć operacji dzieją się w transakcji.
 
 #### Wyświetlanie szczegółów
 Odwiedzając `orders/:id` można zobaczyć szczegóły zamówienia. Do tej strony następuje także przekierowanie po stworzeniu oraz zmodyfikowaniu zamówienia.
