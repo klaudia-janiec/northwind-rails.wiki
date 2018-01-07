@@ -34,7 +34,7 @@ Po uruchomieniu aplikacji pojawia się strona główna:
 ### Produkty
 Na stronie głównej produktów znajdują się wszystkie produkty wraz z ich id, nazwą, nazwą kategorii oraz nazwą dostawcy. Dla każdego produktu można wyświetlać ich szczegóły, uaktualniać oraz kasować. Można także filtrować produkty po nazwie i nazwie kategorii oraz stworzyć nowy produkt.
 [[images/products_main.png]]
-Railsy udostępniają różne metody służące do eager load. Porównanie ich pod względem wydajności można znaleźć na stronie [[join vs includes vs eager_load vs preload]]
+Railsy udostępniają różne metody służące do eager load. Ten mechanizm jest tutaj niezbędny ze względu na pojawiające się na stronie informacje z innych tabel niż `products`. Porównanie tych metod na przykładzie tabeli `products` oraz `orders` można znaleźć na stronie [[join vs includes vs eager_load vs preload]].
 
 #### Filtrowanie
 #### Wyświetlanie szczegółów
