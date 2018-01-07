@@ -5,7 +5,7 @@ Eager loading służy do uniknięcia problemu N+1 query. Jeśli wiemy, że będz
 `includes` tworzy `LEFT OUTER JOIN` zamiast oddzielnych query w dwóch przypadkach:
 1. Któryś z atrybutów modelu zostanie użyte w `where` lub `order`. Np.
 ```
-irb(main):025:0> Product.includes(:category).where(categories: { id: 3 }).to_a && nil
+irb(main):025:0> Product.includes(:category).where(categories: { id: 3 }).to_a
   SQL (1.5ms)  SELECT "products"."id" AS t0_r0, "products"."product_name" AS t0_r1, "products"."supplier_id" AS t0_r2, "products"."category_id" AS t0_r3, "products"."quantity_per_unit" AS t0_r4, "products"."unit_price" AS t0_r5, "products"."units_in_stock" AS t0_r6, "products"."units_on_order" AS t0_r7, "products"."reorder_level" AS t0_r8, "products"."discountinued" AS t0_r9, "categories"."id" AS t1_r0, "categories"."category_name" AS t1_r1, "categories"."description" AS t1_r2, "categories"."picture" AS t1_r3 FROM "products" LEFT OUTER JOIN "categories" ON "categories"."id" = "products"."category_id" WHERE "categories"."id" = $1  [["id", 3]]
 ```
 2. Można wymusić poprzez dodanie `references`. W Railsach `includes` + `references` można zastąpić jedną metodą, która daje ten sam efekt: `eager_load`.
