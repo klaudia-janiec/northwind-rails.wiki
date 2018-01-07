@@ -69,10 +69,40 @@ Po kliknięciu przycisku `Delete`, następuje skasowanie produktu, z użyciem na
 Operacja kasowania obiektu występuje w transakcji.
 
 ### Zamówienia
+Na stronie głównej zamówień znajdują się wszystkie zamówienia wraz z ich id, ceną, produktami zamówionymi, nazwami dostawcy, klienta oraz pracownika. Dla każdego zamówiania można wyświetlać ich szczegóły, uaktualniać oraz kasować. Można także filtrować zamówienia po produkcie, dostawcy, kliencie, pracowniku, minimalnej i maksymalnej cenie całkowitej oraz stworzyć nowe zamówienie.
+[[images/orders-main.png]]
+Railsy udostępniają różne metody służące do eager load. Ten mechanizm jest tutaj niezbędny ze względu na pojawiające się na stronie informacje z innych tabel niż `orders`. Wybrano tutaj metodę z jednym query na każdą relację, ze względu na ich ilość. Jest to optymalniejsze podejście w takim przypadku co pokazano w rozdziale [[eager-loading]].
+
 #### Filtrowanie
+Filtrowanie oparto o scopy, które omówiono w [[Active-Record-query-interface#scopes]]. Można filtrować po kategorii oraz po produkcie, dostawcy, kliencie, pracowniku, minimalnej i maksymalnej cenie całkowitej. Np.
+[[images/orders-filter.png]]
+Generuje query:
+[[images/orders-filter-query.png]]
+Wybierane są wszystkie produkty, dostawcy, klienci, pracownicy, ponieważ informacje o nich potrzebne są na rozwijanych listach.
+
 #### Tworzenie
+Przechodząc na stronę `orders/new` ukazuje się formularz do wypełnienia:
+[[images/order-new.png]]
+Po zatwierdzeniu formularza generuje się query:
+[[images/order-create.png]]
+Widzimy tutaj dwie operacje zapisu do bazy danych. W pierwszej zapisywany jest sam `order`, natomiast w drugiej `order_detail`. Przed obiema operacjami pobierany jest produkt, ponieważ przed każdym zapisem `order_detail` do bazy kopiowana jest do niego cena jednostkowa z danego produktu. Wszystkie trzy operacje dzieją się w transakcji.
+
 #### Wyświetlanie szczegółów
+Odwiedzając `orders/:id` można zobaczyć szczegóły zamówienia. Do tej strony następuje także przekierowanie po stworzeniu oraz zmodyfikowaniu zamówienia.
+[[images/order-show.png]]
+Tworzy się query:
+[[images/order-show-query.png]]
+
 #### Modyfikacja
+Do strony, w której możemy zmodyfikować zamówienie możemy przejść albo z `orders`, albo z `orders/:id`. Pojawia się tutaj predefiniowany formularz z atrybutami zamówienia, który można zmieniać. Można też zmieniać zamówione produkty, dodawać nowe oraz usuwać stare. Przy każdej zmianie cena całkowita na dole strony jest uaktualniania. Usunięto jeden produkt, zmieniono zamówienie istniejącego oraz dodano nowy. Zmieniono także datę dostawy, klienta, pracownika, dostawcę oraz opłatę za przesyłkę.
+[[images/order-edit.png]]
+Po kliknięciu przycisku `Submit` obiekt zmieniany jest w bazie poprzez query:
+[[images/order-update.png]]
+Wszystkie operacje `update`, `insert` oraz `delete` występują w transakcji.
+
 #### Kasowanie
+Po kliknięciu przycisku `Delete`, następuje skasowanie zamówienia, z użyciem następującego query:
+[[images/order-delete.png]]
+Usuwany jest zarówno order jak i powiązane z nim order details. Wszystko to dzieje się w transakcji.
 
 ### Raport
