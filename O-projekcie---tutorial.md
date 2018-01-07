@@ -34,15 +34,43 @@ Po uruchomieniu aplikacji pojawia się strona główna:
 ### Produkty
 Na stronie głównej produktów znajdują się wszystkie produkty wraz z ich id, nazwą, nazwą kategorii oraz nazwą dostawcy. Dla każdego produktu można wyświetlać ich szczegóły, uaktualniać oraz kasować. Można także filtrować produkty po nazwie i nazwie kategorii oraz stworzyć nowy produkt.
 [[images/products_main.png]]
-Railsy udostępniają różne metody służące do eager load. Ten mechanizm jest tutaj niezbędny ze względu na pojawiające się na stronie informacje z innych tabel niż `products`. Porównanie tych metod na przykładzie tabeli `products` oraz `orders` można znaleźć na stronie [[join vs includes vs eager_load vs preload]].
+Railsy udostępniają różne metody służące do eager load. Ten mechanizm jest tutaj niezbędny ze względu na pojawiające się na stronie informacje z innych tabel niż `products`. Porównanie tych metod można znaleźć na stronie [[eager-loading]].
 
 #### Filtrowanie
+Filtrowanie oparto o scopy, które omówiono w [[Active-Record-query-interface#scopes]]. Można filtrować po kategorii oraz po nazwie produktu. Np.
+[[images/products-filter.png]]
+Generuje query:
+[[images/products_filter_query.png]]
+Wybierane są wszystkie kategorie, ponieważ informacje o nich potrzebne są na rozwijanej liście.
+
+#### Tworzenie
+Przechodząc na stronę `products/new` ukazuje się formularz do wypełnienia:
+[[images/product-new.png]]
+Po zatwierdzeniu formularza generuje się query:
+[[images/products-create.png]]
+Można tutaj zauważyć, że cała operacja wstawiania produktu do bazy danych otoczona jest transakcją.
+
 #### Wyświetlanie szczegółów
+Odwiedzając `products/:id` można zobaczyć szczegóły produktu. Do tej strony następuje także przekierowanie po stworzeniu oraz zmodyfikowaniu produktu.
+[[images/product-show.png]]
+Tworzy się query:
+[[images/product-show-query.png]]
+
 #### Modyfikacja
+Do strony, w której możemy zmodyfikować produkt możemy przejść albo z `products`, albo z `products/:id`. Pojawia się tutaj predefiniowany formularz z atrybutami produktu, który można zmieniać.
+[[images/product-edit.png]]
+Po kliknięciu przycisku `Submit` obiekt zmieniany jest w bazie poprzez query:
+[[images/product-update.png]]
+Operacja `update` występuje w transakcji.
+
 #### Kasowanie
+Po kliknięciu przycisku `Delete`, następuje skasowanie produktu, z użyciem następującego query:
+[[images/product-delete.png]]
+Operacja kasowania obiektu występuje w transakcji.
 
 ### Zamówienia
 #### Filtrowanie
+#### Tworzenie
 #### Wyświetlanie szczegółów
 #### Modyfikacja
 #### Kasowanie
