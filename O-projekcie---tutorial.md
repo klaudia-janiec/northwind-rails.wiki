@@ -17,7 +17,17 @@ Aby podążyć za konwencją Railsów nazwy wszystkich tabel zmieniono na [snake
 11. `Products` -> `products`
 12. `Categories` -> `categories`
 13. `Suppliers` -> `suppliers`
-Railsy domyślnie nie wspierają złożonych kluczy głównych, więc do tabel ``
+
+Railsy domyślnie nie wspierają złożonych kluczy głównych, więc do tabel `employee_territories`, `order_details`, `customer_customer_demos`, dodano domyślny klucz główny `id`, a na kolumny wchodzące w skład klucza głównego dodano index na uniqueness.
+
+Wszystkie nazwy kolumn zostały zmienione z camel case na snake case, gdyż tak jest w konwencji Railsów.
+
+[Nazwy kluczy głównych dla tabel `suppliers`, `products`, `categories`, `regions`, `territories`, `shippers`, `employees`, `orders`, `customers` zostały zmienione na `id`.](http://guides.rubyonrails.org/active_record_basics.html#schema-conventions)
+
+Stworzono również plik seedujący bazę danych, który został pobrany z https://github.com/pthom/northwind_psql/blob/master/northwind.sql
+
+Konfiguracja środowiska oraz konfiguracja projektu zostały opisane [w punkcie 1](https://github.com/klaudia-janiec/northwind-rails/wiki/Konfiguracja-%C5%9Brodowiska-Ubuntu) oraz [w punkcie 2](https://github.com/klaudia-janiec/northwind-rails/wiki/Konfiguracja-projektu)
+
 ### Produkty
 ### Zamówienia
 ### Raport
