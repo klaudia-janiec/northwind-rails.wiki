@@ -3,7 +3,7 @@
 Tworząc bazę danych oparto się o jej schemat:
 [[/images/baza-northwind.png|Schemat bazy danych]]
 
-Aby podążyć za konwencją Railsów nazwy wszystkich tabel zmieniono na [snake case oraz nadano im nazwy w liczbie pojedynczej](http://guides.rubyonrails.org/active_record_basics.html#naming-conventions):
+Aby podążyć za konwencją Railsów nazwy wszystkich tabel zmieniono na [snake case oraz nadano im nazwy w liczbie mnogiej](http://guides.rubyonrails.org/active_record_basics.html#naming-conventions):
 1. `CustomerDemographics` -> `customer_demographics`
 2. `CustomerCustomerDemo` -> `customer_customer_demos`
 3. `Customers` -> `customers`
