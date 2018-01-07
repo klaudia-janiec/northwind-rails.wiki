@@ -10,4 +10,4 @@
 7. [[Active Record asocjacje]]
 8. [[Active Record query interface]]
 9. [[O projekcie - tutorial]]
-10. [[`join` vs `includes` vs `eager_load` vs `preload`]]
+10. [[join vs includes vs eager_load vs preload]]
