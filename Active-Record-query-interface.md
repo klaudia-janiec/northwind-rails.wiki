@@ -170,7 +170,28 @@ Spowoduje to stworzenie `LEFT OUTER JOIN`:
 SELECT "articles"."id" AS t0_r0, ... "comments"."updated_at" AS t1_r5 FROM "articles" LEFT OUTER JOIN "comments" ON "comments"."article_id" = "articles"."id" WHERE (comments.visible = 1)
 ```
 
-
 ### Scopes
+Scope pozwala na odwoływanie się do często używanych zapytań jako metod wywoływanych na obiektach lub modelach. Można zawierać w nich wszystkie inne metody takie jak `where`, `joins` itp.
+```
+class Article < ApplicationRecord
+  scope :published, -> { where(published: true) }
+end
+```
+Scope'y można ze sobą łączyć np.
+```
+class Article < ApplicationRecord
+  scope :published,               -> { where(published: true) }
+  scope :published_and_commented, -> { published.where("comments_count > 0") }
+end
+```
 
 ### Arel
+DSL używany w Railsach do tworzenia zapytań korzysta z biblioteki Arel, w której samemu można tworzyć zapytania. Arel to narzędzie służące do tworzenia złożonych zapytań SQL.
+Railsy udostępniają metodę `arel_table`, która daje dostęp do interfejsu Arela.
+```
+def products
+  @products ||= Product.arel_table
+end
+```
+Zmienna `@products` będzie obiektem klasy `Arel::Table` zachowującym się jak hash, który zawiera każdą kolumnę tabeli `products`. Każda kolumna w Arelu jest `Node`em. Każdy `Node` ma dostępne metody, służace do tworzenia query. Np.
+`products[:category_id].eq(categories[:id]).and(categories[:category_name].matches("#{category}"))`
