@@ -55,7 +55,6 @@ irb(main):012:0> Product.includes(:category, :supplier).find(1)
 Co w sumie daje 3.2ms.
 Dla joina:
 ```
-=> #<Product id: 1, product_name: "Chai", supplier_id: 8, category_id: 1, quantity_per_unit: "10 boxes x 30 bags", unit_price: 18, units_in_stock: 39, units_on_order: 0, reorder_level: 10, discountinued: 1>
 irb(main):013:0> Product.includes(:category, :supplier).references(:category, :supplier).find(1)
   SQL (1.8ms)  SELECT  "products"."id" AS t0_r0, "products"."product_name" AS t0_r1, "products"."supplier_id" AS t0_r2, "products"."category_id" AS t0_r3, "products"."quantity_per_unit" AS t0_r4, "products"."unit_price" AS t0_r5, "products"."units_in_stock" AS t0_r6, "products"."units_on_order" AS t0_r7, "products"."reorder_level" AS t0_r8, "products"."discountinued" AS t0_r9, "categories"."id" AS t1_r0, "categories"."category_name" AS t1_r1, "categories"."description" AS t1_r2, "categories"."picture" AS t1_r3, "suppliers"."id" AS t2_r0, "suppliers"."company_name" AS t2_r1, "suppliers"."contact_name" AS t2_r2, "suppliers"."contact_title" AS t2_r3, "suppliers"."address" AS t2_r4, "suppliers"."city" AS t2_r5, "suppliers"."region" AS t2_r6, "suppliers"."postal_code" AS t2_r7, "suppliers"."country" AS t2_r8, "suppliers"."phone" AS t2_r9, "suppliers"."fax" AS t2_r10, "suppliers"."home_page" AS t2_r11 FROM "products" LEFT OUTER JOIN "categories" ON "categories"."id" = "products"."category_id" LEFT OUTER JOIN "suppliers" ON "suppliers"."id" = "products"."supplier_id" WHERE "products"."id" = $1 LIMIT $2  [["id", 1], ["LIMIT", 1]]
 ```
