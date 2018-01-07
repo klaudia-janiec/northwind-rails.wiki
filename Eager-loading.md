@@ -71,7 +71,8 @@ irb(main):029:0> Order.includes(:customer, :employee, :shipper, order_details: :
   Employee Load (1.6ms)  SELECT "employees".* FROM "employees" WHERE "employees"."id" IN (5, 6, 4, 3, 9, 1)
   Shipper Load (1.1ms)  SELECT "shippers".* FROM "shippers" WHERE "shippers"."id" IN (3, 1, 2)
   OrderDetail Load (1.4ms)  SELECT "order_details".* FROM "order_details" WHERE "order_details"."order_id" IN (10248, 10249, 10250, 10251, 10252, 10253, 10254, 10255, 10256, 10257, 10258)
-  Product Load (2.4ms)  SELECT
+  Product Load (2.4ms)  SELECT "products".* FROM "products" WHERE "products"."id" IN (72, 42, 11, 51, 14, 65, 41, 57, 22, 60, 33, 20, 49, 39, 31, 74, 55, 24, 59, 36, 16, 2, 77, 53, 27, 32, 5)
+
 ```
 Co w sumie daje 9.2ms.
 Dla joina:
