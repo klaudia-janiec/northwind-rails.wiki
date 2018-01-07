@@ -28,6 +28,9 @@ Stworzono również plik seedujący bazę danych, który został pobrany z https
 
 Konfiguracja środowiska oraz konfiguracja projektu zostały opisane [w punkcie 1](https://github.com/klaudia-janiec/northwind-rails/wiki/Konfiguracja-%C5%9Brodowiska-Ubuntu) oraz [w punkcie 2](https://github.com/klaudia-janiec/northwind-rails/wiki/Konfiguracja-projektu)
 
+Po uruchomieniu aplikacji pojawia się strona główna:
+[[images/hello.png]]
+
 ### Produkty
 ### Zamówienia
 ### Raport
