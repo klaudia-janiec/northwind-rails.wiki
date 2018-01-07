@@ -106,3 +106,8 @@ Po kliknięciu przycisku `Delete`, następuje skasowanie zamówienia, z użyciem
 Usuwany jest zarówno order jak i powiązane z nim order details. Wszystko to dzieje się w transakcji.
 
 ### Raport
+Po wejściu na `/reports` można stworzyć raport, który zwraca wszystkich klientów, którzy nie złożyli żadnego zamówienia w danym czasie na żaden produkt z danej kategorii.
+[[images/reports_main.png]]
+Query zbudowane jest za pomocą Arela o którym więcej można się dowiedzieć w [[Active-Record-query-interface#arel]].
+Tworzone jest query:
+[[images/reports-query.png]]
