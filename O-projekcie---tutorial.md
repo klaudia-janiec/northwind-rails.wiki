@@ -32,5 +32,17 @@ Po uruchomieniu aplikacji pojawia się strona główna:
 [[images/hello.png]]
 
 ### Produkty
+Na stronie głównej produktów znajdują się wszystkie produkty wraz z ich id, nazwą, nazwą kategorii oraz nazwą dostawcy. Dla każdego produktu można wyświetlać ich szczegóły, uaktualniać oraz kasować. Można także filtrować produkty po nazwie i nazwie kategorii oraz stworzyć nowy produkt.
+
+#### Filtrowanie
+#### Wyświetlanie szczegółów
+#### Modyfikacja
+#### Kasowanie
+
 ### Zamówienia
+#### Filtrowanie
+#### Wyświetlanie szczegółów
+#### Modyfikacja
+#### Kasowanie
+
 ### Raport
