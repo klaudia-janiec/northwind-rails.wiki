@@ -1,4 +1,4 @@
-#### 1. Skolnuj repozytorium aplikacji:
+#### 1. Sklonuj repozytorium aplikacji:
   ```
   $ git clone https://github.com/klaudia-janiec/northwind-rails.git  
   $ cd northwind-rails  
