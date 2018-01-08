@@ -14,17 +14,20 @@ Interakcja z konfiguracją PostgreSQL możliwa jest tylko z poziomu tego użytko
   postgres=# \q  
   ```
 
-##### Użytkownik PostgreSQL dedykowany dla aplikacji northwind:
-Użytkownik: `pguser`  
-Hasło: `IET_DB_Rails`
+Użytkownik PostgreSQL dedykowany dla aplikacji northwind: 
+
+    Użytkownik: pguser
+    Hasło: IET_DB_Rails
 
 #### Aktualizacja projektu ze źródeł
-	```
-	$ cd ~/northwind_rails
-	$ git pull --rebase
-	```
+
+  ```
+  $ cd ~/northwind_rails
+  $ git pull --rebase
+  ```
 
 #### Narzędzia zainstalowane na maszynie wirtualnej:
-	RubyMine (IDE)
-	DataGrip
-	GitKraken
+  * RubyMine (IDE)  
+  * DataGrip  
+  * GitKraken  
+ 
